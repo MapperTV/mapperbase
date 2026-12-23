@@ -9,12 +9,11 @@
   ],
   "type": "create:sequenced_assembly",
   "ingredient": "mapperbase:pig_iron_chunk",
-  "loops": 1,
-  "results": [
-    {
-      "chance": 90.0,
-      "id": "mapperbase:raw_steel"
-    },
+  "result": {
+    "chance": 0.9,
+    "id": "mapperbase:raw_steel"
+  },
+  "junks": [
     {
       "chance": 5.0,
       "id": "minecraft:iron_nugget"
@@ -28,44 +27,27 @@
       "id": "minecraft:charcoal"
     }
   ],
+  "loops": 1,
   "sequence": [
     {
       "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "mapperbase:pig_iron_chunk"
-        }
-      ],
+      "ingredient": "$ingredient",
       "results": [
-        {
-          "id": "mapperbase:pig_iron_chunk"
-        }
+        "$result"
       ]
     },
     {
       "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "mapperbase:pig_iron_chunk"
-        }
-      ],
+      "ingredient": "$ingredient",
       "results": [
-        {
-          "id": "mapperbase:pig_iron_chunk"
-        }
+        "$result"
       ]
     },
     {
       "type": "create:pressing",
-      "ingredients": [
-        {
-          "item": "mapperbase:pig_iron_chunk"
-        }
-      ],
+      "ingredient": "$ingredient",
       "results": [
-        {
-          "id": "mapperbase:pig_iron_chunk"
-        }
+        "$result"
       ]
     }
   ],

@@ -8,9 +8,7 @@
     }
   ],
   "type": "create:cutting",
-  "ingredients": [
-    "#c:ingots/iron"
-  ],
+  "ingredient": "#c:ingots/iron",
   "processing_time": 100,
   "results": [
     {

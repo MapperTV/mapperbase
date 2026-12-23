@@ -8,9 +8,7 @@
     }
   ],
   "type": "create:pressing",
-  "ingredients": [
-    "#c:ingots/steel"
-  ],
+  "ingredient": "#c:ingots/steel",
   "results": [
     {
       "id": "mapperbase:steel_plate"

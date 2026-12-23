@@ -8,9 +8,7 @@
     }
   ],
   "type": "create:pressing",
-  "ingredients": [
-    "#c:nuggets/steel"
-  ],
+  "ingredient": "#c:nuggets/steel",
   "results": [
     {
       "id": "mapperbase:rivet"
