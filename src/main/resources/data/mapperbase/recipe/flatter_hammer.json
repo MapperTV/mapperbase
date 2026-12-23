@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "i": "#c:ingots/iron",
+    "s": "#c:rods/wooden"
+  },
+  "pattern": [
+    "i",
+    "s"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mapperbase:flatter_hammer"
+  }
+}

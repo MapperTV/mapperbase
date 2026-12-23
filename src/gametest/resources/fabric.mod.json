@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "mapperbase-test",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "tv.mapper.mapperbase.test.SteelTest"
+    ]
+  },
+  "depends": {
+    "mapperbase": "*"
+  }
+}

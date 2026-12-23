@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "a": "#c:rods/steel",
+    "b": "#c:plates/steel"
+  },
+  "pattern": [
+    "aba",
+    "aba"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mapperbase:steel_fence_gate"
+  }
+}

@@ -7,6 +7,6 @@
  EmbellishCraft: https://www.curseforge.com/minecraft/mc-mods/embellishcraft
  Road Stuff: https://www.curseforge.com/minecraft/mc-mods/road-stuff (not ready for 1.20+ yet)
  
- Targeted Minecraft version: 1.21.1  
- Mod loader: NeoForge  
- Status: released for 1.20.1, alpha available for 1.21.1  
+ Targeted Minecraft version: 26.3  
+ Mod loader: Fabric (this branch)  
+ Status: released for 1.20.1, alpha available for 1.21.1, Fabric port for 26.3  

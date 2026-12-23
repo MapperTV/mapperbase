@@ -1,46 +1,43 @@
 package tv.mapper.mapperbase.item;
 
-import net.minecraft.world.item.AnimalArmorItem;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.PickaxeItem;
-import net.minecraft.world.item.ShovelItem;
-import net.minecraft.world.item.SwordItem;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.world.item.equipment.ArmorType;
 import tv.mapper.mapperbase.MapperBase;
+import tv.mapper.mapperbase.api.registry.Registrar;
+
 
 public class MB_Items
 {
     // Registries
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MapperBase.MODID);
+    public static final Registrar REGISTRAR = new Registrar(MapperBase.MODID);
 
-    public static final DeferredItem<Item> STEEL_INGOT = ITEMS.registerSimpleItem("steel_ingot", new Item.Properties());
-    public static final DeferredItem<Item> STEEL_NUGGET = ITEMS.registerSimpleItem("steel_nugget", new Item.Properties());
-    public static final DeferredItem<Item> RAW_STEEL = ITEMS.registerSimpleItem("raw_steel", new Item.Properties());
-    public static final DeferredItem<Item> PIG_IRON_CHUNK = ITEMS.registerSimpleItem("pig_iron_chunk", new Item.Properties());
-    public static final DeferredItem<Item> STEEL_ROD = ITEMS.registerSimpleItem("steel_rod", new Item.Properties());
-    public static final DeferredItem<Item> STEEL_PLATE = ITEMS.registerSimpleItem("steel_plate", new Item.Properties());
+    public static final Item STEEL_INGOT = REGISTRAR.item("steel_ingot");
+    public static final Item STEEL_NUGGET = REGISTRAR.item("steel_nugget");
+    public static final Item RAW_STEEL = REGISTRAR.item("raw_steel");
+    public static final Item PIG_IRON_CHUNK = REGISTRAR.item("pig_iron_chunk");
+    public static final Item STEEL_ROD = REGISTRAR.item("steel_rod");
+    public static final Item STEEL_PLATE = REGISTRAR.item("steel_plate");
 
-    public static final DeferredItem<Item> RIVET = ITEMS.registerSimpleItem("rivet", new Item.Properties());
-    public static final DeferredItem<FlatterHammerItem> FLATTER_HAMMER = ITEMS.register("flatter_hammer", () -> new FlatterHammerItem(new Item.Properties().durability(127)));
-    public static final DeferredItem<FlatterHammerItem> REINFORCED_FLATTER_HAMMER = ITEMS.register("reinforced_flatter_hammer", () -> new FlatterHammerItem(new Item.Properties().durability(511)));
-    public static final DeferredItem<Item> IRON_PLATE = ITEMS.registerSimpleItem("iron_plate", new Item.Properties());
-    public static final DeferredItem<Item> IRON_ROD = ITEMS.registerSimpleItem("iron_rod");
+    public static final Item RIVET = REGISTRAR.item("rivet");
+    public static final FlatterHammerItem FLATTER_HAMMER = REGISTRAR.item("flatter_hammer", new Item.Properties().durability(127), FlatterHammerItem::new);
+    public static final FlatterHammerItem REINFORCED_FLATTER_HAMMER = REGISTRAR.item("reinforced_flatter_hammer", new Item.Properties().durability(511), FlatterHammerItem::new);
+    public static final Item IRON_PLATE = REGISTRAR.item("iron_plate");
+    public static final Item IRON_ROD = REGISTRAR.item("iron_rod");
 
     // Steel tools
-    public static final DeferredItem<SwordItem> STEEL_SWORD = ITEMS.register("steel_sword", () -> new SwordItem(MB_Tiers.STEEL_BASE_TIERS, new Item.Properties().attributes(SwordItem.createAttributes(MB_Tiers.STEEL_BASE_TIERS, 3, -2.4f))));
-    public static final DeferredItem<AxeItem> STEEL_AXE = ITEMS.register("steel_axe", () -> new AxeItem(MB_Tiers.STEEL_BASE_TIERS, new Item.Properties().attributes(AxeItem.createAttributes(MB_Tiers.STEEL_BASE_TIERS, 6f, -3f))));
-    public static final DeferredItem<PickaxeItem> STEEL_PICKAXE = ITEMS.register("steel_pickaxe", () -> new PickaxeItem(MB_Tiers.STEEL_BASE_TIERS, new Item.Properties().attributes(PickaxeItem.createAttributes(MB_Tiers.STEEL_BASE_TIERS, 1f, -2.8f))));
-    public static final DeferredItem<ShovelItem> STEEL_SHOVEL = ITEMS.register("steel_shovel", () -> new ShovelItem(MB_Tiers.STEEL_BASE_TIERS, new Item.Properties().attributes(ShovelItem.createAttributes(MB_Tiers.STEEL_BASE_TIERS, 1.5f, -3f))));
-    public static final DeferredItem<HoeItem> STEEL_HOE = ITEMS.register("steel_hoe", () -> new HoeItem(MB_Tiers.STEEL_BASE_TIERS, new Item.Properties().attributes(HoeItem.createAttributes(MB_Tiers.STEEL_BASE_TIERS, -2f, -1f))));
+    public static final Item STEEL_SWORD = REGISTRAR.item("steel_sword", new Item.Properties().sword(MB_Tiers.STEEL_BASE_TIERS, 3f, -2.4f), Item::new);
+    public static final Item STEEL_AXE = REGISTRAR.item("steel_axe", new Item.Properties().axe(MB_Tiers.STEEL_BASE_TIERS, 6f, -3f), Item::new);
+    public static final Item STEEL_PICKAXE = REGISTRAR.item("steel_pickaxe", new Item.Properties().pickaxe(MB_Tiers.STEEL_BASE_TIERS, 1f, -2.8f), Item::new);
+    public static final Item STEEL_SHOVEL = REGISTRAR.item("steel_shovel", new Item.Properties().shovel(MB_Tiers.STEEL_BASE_TIERS, 1.5f, -3f), Item::new);
+    public static final Item STEEL_HOE = REGISTRAR.item("steel_hoe", new Item.Properties().hoe(MB_Tiers.STEEL_BASE_TIERS, -2f, -1f), Item::new);
 
-    public static final DeferredItem<ArmorItem> STEEL_HELMET = ITEMS.register("steel_helmet", () -> new ArmorItem(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(11))));
-    public static final DeferredItem<ArmorItem> STEEL_CHESTPLATE = ITEMS.register("steel_chestplate", () -> new ArmorItem(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(16))));
-    public static final DeferredItem<ArmorItem> STEEL_LEGGINGS = ITEMS.register("steel_leggings", () -> new ArmorItem(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(15))));
-    public static final DeferredItem<ArmorItem> STEEL_BOOTS = ITEMS.register("steel_boots", () -> new ArmorItem(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(13))));
+    public static final Item STEEL_HELMET = REGISTRAR.item("steel_helmet", new Item.Properties().humanoidArmor(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorType.HELMET).durability(121), Item::new);
+    public static final Item STEEL_CHESTPLATE = REGISTRAR.item("steel_chestplate", new Item.Properties().humanoidArmor(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorType.CHESTPLATE).durability(256), Item::new);
+    public static final Item STEEL_LEGGINGS = REGISTRAR.item("steel_leggings", new Item.Properties().humanoidArmor(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorType.LEGGINGS).durability(225), Item::new);
+    public static final Item STEEL_BOOTS = REGISTRAR.item("steel_boots", new Item.Properties().humanoidArmor(MB_Tiers.STEEL_ARMOR_MATERIAL, ArmorType.BOOTS).durability(169), Item::new);
 
-    public static final DeferredItem<Item> STEEL_HORSE_ARMOR = ITEMS.register("steel_horse_armor", () -> new AnimalArmorItem(MB_Tiers.STEEL_ARMOR_MATERIAL, AnimalArmorItem.BodyType.EQUESTRIAN, false, new Item.Properties().stacksTo(1)));
+    public static final Item STEEL_HORSE_ARMOR = REGISTRAR.item("steel_horse_armor", new Item.Properties().horseArmor(MB_Tiers.STEEL_ARMOR_MATERIAL).stacksTo(1), Item::new);
+
+    public static void init()
+    {}
 }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:plates/steel"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mapperbase:steel_button"
+  }
+}

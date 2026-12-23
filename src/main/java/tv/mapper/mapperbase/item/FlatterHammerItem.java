@@ -1,10 +1,13 @@
 package tv.mapper.mapperbase.item;
 
-import javax.annotation.Nonnull;
-
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 
+/** Stays in the crafting grid and wears a little each time. */
 public class FlatterHammerItem extends Item
 {
     public FlatterHammerItem(Properties properties)
@@ -13,41 +16,19 @@ public class FlatterHammerItem extends Item
     }
 
     @Override
-    public boolean hasCraftingRemainingItem(ItemStack itemStack)
-    {
-        return true;
-    }
-
-    @Override
-    public boolean isRepairable(ItemStack stack)
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context)
     {
         return false;
     }
 
     @Override
-    public boolean isEnchantable(ItemStack stack)
+    public ItemStackTemplate getCraftingRemainder(ItemStack stack)
     {
-        return false;
-    }
+        if(stack.getDamageValue() >= stack.getMaxDamage())
+            return null;
 
-    @Override
-    public boolean isBookEnchantable(ItemStack stack, ItemStack book)
-    {
-        return false;
-    }
-
-    @Override
-    public ItemStack getCraftingRemainingItem(@Nonnull ItemStack stack)
-    {
-        ItemStack hammer = stack.copy();
-        int damage = hammer.getDamageValue();
-
-        if(damage < hammer.getMaxDamage())
-        {
-            hammer.setDamageValue(damage + 1);
-            return hammer;
-        }
-        else
-            return ItemStack.EMPTY;
+        ItemStack hammer = stack.copyWithCount(1);
+        hammer.setDamageValue(stack.getDamageValue() + 1);
+        return ItemStackTemplate.fromNonEmptyStack(hammer);
     }
 }

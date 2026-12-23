@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "mapperbase",
+  "version": "${version}",
+  "name": "Mapper Base",
+  "description": "This mod simply provides the basic elements for my other mods to avoid duplicate elements.",
+  "authors": [
+    "Mapper"
+  ],
+  "contact": {
+    "homepage": "https://mapper.tv/minecraft/mapperbase",
+    "sources": "https://github.com/MapperTV/mapperbase",
+    "issues": "https://github.com/MapperTV/mapperbase/issues"
+  },
+  "license": "MIT",
+  "icon": "mapperbase_logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "tv.mapper.mapperbase.MapperBase"
+    ],
+    "client": [
+      "tv.mapper.mapperbase.util.TagViewer"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

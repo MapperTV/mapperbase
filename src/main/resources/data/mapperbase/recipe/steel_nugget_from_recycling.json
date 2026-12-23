@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 130,
+  "experience": 0.1,
+  "ingredient": [
+    "mapperbase:steel_pickaxe",
+    "mapperbase:steel_shovel",
+    "mapperbase:steel_axe",
+    "mapperbase:steel_hoe",
+    "mapperbase:steel_sword",
+    "mapperbase:steel_helmet",
+    "mapperbase:steel_chestplate",
+    "mapperbase:steel_leggings",
+    "mapperbase:steel_boots"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mapperbase:steel_nugget"
+  }
+}

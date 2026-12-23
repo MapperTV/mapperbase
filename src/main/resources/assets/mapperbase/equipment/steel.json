@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "mapperbase:steel"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "mapperbase:steel"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mapperbase:steel"
+      }
+    ]
+  }
+}

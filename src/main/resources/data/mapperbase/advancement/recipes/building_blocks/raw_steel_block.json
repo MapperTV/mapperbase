@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_steel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "mapperbase:raw_steel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "mapperbase:raw_steel_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_steel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "mapperbase:raw_steel_block"
+    ]
+  }
+}

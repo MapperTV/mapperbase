@@ -1,58 +1,41 @@
 package tv.mapper.mapperbase.util;
 
-import java.util.Iterator;
 import java.util.List;
 
-import com.mojang.datafixers.util.Pair;
-
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.core.HolderSet.Named;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import tv.mapper.mapperbase.MapperBase;
 import tv.mapper.mapperbase.config.MB_Config;
 
-@EventBusSubscriber(modid = MapperBase.MODID)
-public class TagViewer
+public class TagViewer implements ClientModInitializer
 {
-    @SubscribeEvent
-    public static void onTooltip(ItemTooltipEvent event)
+    @Override
+    public void onInitializeClient()
     {
         if(!MB_Config.enableTagViewer)
             return;
 
-        if(!Screen.hasControlDown())
-            return;
-
-        List<Component> tooltips = event.getToolTip();
-        ItemStack item = event.getItemStack();
-
-        Iterator<Pair<TagKey<Item>, Named<Item>>> tagmap = BuiltInRegistries.ITEM.getTags().iterator();
-
-        int count = 0;
-
-        while(tagmap.hasNext())
+        MapperBase.LOGGER.info("Tag Viewer enabled.");
+        ItemTooltipCallback.EVENT.register((stack, context, type, lines) ->
         {
-            TagKey<Item> key = tagmap.next().getFirst();
+            if(Minecraft.getInstance().hasControlDown())
+                lines.addAll(describe(stack));
+        });
+    }
 
-            if(item.is(key))
-            {
-                tooltips.add(Component.literal("Tag: " + key.location()).setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(true)));
-                count++;
-            }
-        }
+    public static List<Component> describe(ItemStack stack)
+    {
+        List<Component> lines = new java.util.ArrayList<>(stack.tags().map(key -> line("Tag: " + key.location())).toList());
+        lines.add(line(lines.isEmpty() ? "No tag found" : "Total tags: " + lines.size()));
+        return lines;
+    }
 
-        if(count <= 0)
-            tooltips.add(Component.literal("No tag found").setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(true)));
-        else
-            tooltips.add(Component.literal("Total tags: " + count).setStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(true)));
+    private static Component line(String text)
+    {
+        return Component.literal(text).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC);
     }
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "#c:ingots/steel",
+    "s": "#c:rods/iron"
+  },
+  "pattern": [
+    "aaa",
+    " s ",
+    " s "
+  ],
+  "result": {
+    "count": 1,
+    "id": "mapperbase:steel_pickaxe"
+  }
+}

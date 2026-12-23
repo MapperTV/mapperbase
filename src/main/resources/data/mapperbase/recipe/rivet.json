@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#c:nuggets/steel",
+    "#mapperbase:flatter_hammers"
+  ],
+  "result": {
+    "count": 1,
+    "id": "mapperbase:rivet"
+  }
+}
